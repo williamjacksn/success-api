@@ -73,10 +73,10 @@ class Database(fort.PostgresDatabase):
 
     def add_project(self, params: dict):
         sql = '''
-            insert into pudding_projects (
+            insert into success_projects (
                 id, title, description, next_step, deal_amount, start_date, due_date,
                 estimated_start_date, estimated_end_date, status, health_color, customer_id,
-                partner_id, stage_id, workspace_id, result_id, project_order, code, serial_number,
+                partner_id, stage_id, workspace_id, result_id, "order", code, serial_number,
                 archived_at, created_by_type, created_by_id, created_at, updated_by_type,
                 updated_by_id, updated_at, competitors, tags, territories
             ) values (
@@ -91,7 +91,7 @@ class Database(fort.PostgresDatabase):
 
     def add_result(self, params: dict):
         sql = '''
-            insert into pudding_results (
+            insert into success_results (
                 id, value, created_at, updated_at
             ) values (
                 %(id)s, %(value)s, %(created_at)s, %(updated_at)s
@@ -101,7 +101,7 @@ class Database(fort.PostgresDatabase):
 
     def add_stage(self, params: dict):
         sql = '''
-            insert into pudding_stages (
+            insert into success_stages (
                 id, name, created_at, updated_at
             ) values (
                 %(id)s, %(name)s, %(created_at)s, %(updated_at)s
@@ -137,7 +137,7 @@ class Database(fort.PostgresDatabase):
 
     def add_tag(self, params: dict):
         sql = '''
-            insert into pudding_tags (
+            insert into success_tags (
                 id, label, color, type, created_at, updated_at
             ) values (
                 %(id)s, %(label)s, %(color)s, %(type)s, %(created_at)s, %(updated_at)s
@@ -163,7 +163,7 @@ class Database(fort.PostgresDatabase):
 
     def add_territory(self, params: dict):
         sql = '''
-            insert into pudding_territories (
+            insert into success_territories (
                 id, name, color, created_at, updated_at
             ) values (
                 %(id)s, %(name)s, %(color)s, %(created_at)s, %(updated_at)s
@@ -201,7 +201,7 @@ class Database(fort.PostgresDatabase):
 
     def add_user(self, params: dict):
         sql = '''
-            insert into pudding_users (
+            insert into success_users (
                 id, name, email, created_at, updated_at
             ) values (
                 %(id)s, %(name)s, %(email)s, %(created_at)s, %(updated_at)s
