@@ -78,7 +78,7 @@ Authorization: Bearer {{token}}
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/tasks?filter[project_id]={{project-id}}&include=assignees,milestone.assignees
+GET https://pra01-api.success.app/v1/{{domain}}/public/tasks?filter[project_id]={{project-id}}
 Authorization: Bearer {{token}}
 
 ###
@@ -91,6 +91,11 @@ Authorization: Bearer {{token}}
 GET https://pra01-api.success.app/v1/{{domain}}/public/testcases
 Authorization: Bearer {{token}}
 Accept: application/json
+
+###
+
+GET https://pra01-api.success.app/v1/{{domain}}/public/time-records?filter[resource_type]=Task&filter[resource_id]={{task-id}}&include=createdBy
+Authorization: Bearer {{token}}
 
 ###
 
