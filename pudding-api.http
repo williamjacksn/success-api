@@ -1,3 +1,17 @@
+###
+
+GET https://pra01-api.success.app/v1/{{domain}}/public/accounts
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+GET https://pra01-api.success.app/v1/{{domain}}/public/associations
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
 GET https://pra01-api.success.app/v1/{{domain}}/public/attachments
 Authorization: Bearer {{token}}
 Accept: application/json
@@ -15,8 +29,8 @@ Authorization: Bearer {{token}}
 ###
 
 GET https://pra01-api.success.app/v1/{{domain}}/public/contacts?filter[parent_type]=Customer&filter[parent_id]={{customer-id}}
-# parent_type should be 'Customer' or 'Partner'
 Authorization: Bearer {{token}}
+# parent_type should be 'Customer' or 'Partner'
 
 ###
 
@@ -34,19 +48,27 @@ Authorization: Bearer {{token}}
 
 ###
 
+GET https://pra01-api.success.app/v1/{{domain}}/public/links?filter[project_id]={{project-id}}
+Authorization: Bearer {{token}}
+
+###
+
+GET https://pra01-api.success.app/v1/{{domain}}/public/metas?filter[type]=collaborator_type
+Authorization: Bearer {{token}}
+
+###
+
 GET https://pra01-api.success.app/v1/{{domain}}/public/partners
 Authorization: Bearer {{token}}
 
 ###
 
 GET https://pra01-api.success.app/v1/{{domain}}/public/projects?filter[workspace_id]={{workspace-id}}
-# &include=competitors,tags,territories
-# Allowed include(s) are:
-#  customer, customerCount, partner, partnerCount, territories, territoriesCount, stage, stageCount, tags, tagsCount,
-#  competitors, competitorsCount, strategies, strategiesCount, usecasesOpen, usecasesOpenCount, usecasesClosed,
-#  usecasesClosedCount, usecases, usecasesCount, tasks, tasksCount, tasksPending, tasksPendingCount, tasksCompleted,
-#  tasksCompletedCount, workspace, workspaceCount
 Authorization: Bearer {{token}}
+Accept: application/json
+# Allowed includes are:
+#  customer, customerCount, partner, partnerCount, competitors, competitorsCount, tags, tagsCount, territories,
+#  territoriesCount
 
 ###
 
@@ -56,7 +78,13 @@ Accept: application/json
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/projects/{{project-id}}/custom-field-values
+GET https://pra01-api.success.app/v1/{{domain}}/public/projects/{{project-id}}/collaborators?include=type
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+GET https://pra01-api.success.app/v1/{{domain}}/public/projects/{{project-id}}/custom-field-values?include=customField
 Authorization: Bearer {{token}}
 Accept: application/json
 
@@ -64,6 +92,12 @@ Accept: application/json
 
 GET https://pra01-api.success.app/v1/{{domain}}/public/results
 Authorization: Bearer {{token}}
+
+###
+
+GET https://pra01-api.success.app/v1/{{domain}}/public/roles
+Authorization: Bearer {{token}}
+Accept: application/json
 
 ###
 
@@ -78,8 +112,12 @@ Authorization: Bearer {{token}}
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/tasks?filter[project_id]={{project-id}}
+GET https://pra01-api.success.app/v1/{{domain}}/public/tasks?filter[project_id]={{project-id}}&include=assignees,timeRecords
 Authorization: Bearer {{token}}
+Accept: application/json
+# Allowed includes are:
+#  milestone, milestoneCount, milestone.assignees, assignees, assigneesCount, timeRecords, timeRecordsCount, status,
+#  statusCount
 
 ###
 
@@ -99,12 +137,19 @@ Authorization: Bearer {{token}}
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/usecases?filter[project_id]={{project-id}}&include=assignees,success_criteria.status,success_criteria.assignees,testcases.assignees,testcases.status
+GET https://pra01-api.success.app/v1/{{domain}}/public/usecases?filter[project_id]={{project-id}}&include=testcases.timeRecords
+#&include=assignees,success_criteria.status,success_criteria.assignees,testcases.assignees,testcases.status
 Authorization: Bearer {{token}}
 
 ###
 
 GET https://pra01-api.success.app/v1/{{domain}}/public/users
+#?include=territories
+Authorization: Bearer {{token}}
+
+###
+
+PATCH https://pra01-api.success.app/v1/{{domain}}/public/users/{{user-id}}
 Authorization: Bearer {{token}}
 
 ###
