@@ -43,7 +43,13 @@ GET https://pra01-api.success.app/v1/{{domain}}/public/custom-tags
 Authorization: Bearer {{token}}
 
 ###
+
 GET https://pra01-api.success.app/v1/{{domain}}/public/customers
+Authorization: Bearer {{token}}
+
+###
+
+GET https://pra01-api.success.app/v1/{{domain}}/public/customers/{{customer-id}}
 Authorization: Bearer {{token}}
 
 ###
