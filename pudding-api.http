@@ -45,6 +45,7 @@ Authorization: Bearer {{token}}
 ###
 
 GET https://pra01-api.success.app/v1/{{domain}}/public/customers
+Accept: application/json
 Authorization: Bearer {{token}}
 
 ###
@@ -149,7 +150,7 @@ Authorization: Bearer {{token}}
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/users
+GET https://pra01-api.success.app/v1/{{domain}}/public/users?page=10
 #?include=territories
 Authorization: Bearer {{token}}
 
@@ -157,6 +158,13 @@ Authorization: Bearer {{token}}
 
 PATCH https://pra01-api.success.app/v1/{{domain}}/public/users/{{user-id}}
 Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "{{user-name}}",
+  "role_id": "{{role-id}}",
+  "is_active": 0
+}
 
 ###
 
