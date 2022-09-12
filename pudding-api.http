@@ -70,7 +70,7 @@ Authorization: Bearer {{token}}
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/projects?filter[workspace_id]={{workspace-id}}
+GET https://pra01-api.success.app/v1/{{domain}}/public/projects?filter[workspace_id]={{workspace-id}}&include=territories
 Authorization: Bearer {{token}}
 Accept: application/json
 # Allowed includes are:
@@ -79,7 +79,7 @@ Accept: application/json
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/projects/{{project-id}}
+GET https://pra01-api.success.app/v1/{{domain}}/public/projects/{{project-id}}?include=territories
 Authorization: Bearer {{token}}
 Accept: application/json
 
@@ -119,7 +119,7 @@ Authorization: Bearer {{token}}
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/tasks?filter[project_id]={{project-id}}&include=assignees,timeRecords
+GET https://pra01-api.success.app/v1/{{domain}}/public/tasks?filter[project_id]={{project-id}}&include=assignees,milestone,timeRecords
 Authorization: Bearer {{token}}
 Accept: application/json
 # Allowed includes are:
@@ -144,8 +144,10 @@ Authorization: Bearer {{token}}
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/usecases?filter[project_id]={{project-id}}&include=testcases.timeRecords
+GET https://pra01-api.success.app/v1/{{domain}}/public/usecases?filter[project_id]={{project-id}}&include=success_criteria.status
+#&include=testcases.timeRecords
 #&include=assignees,success_criteria.status,success_criteria.assignees,testcases.assignees,testcases.status
+Accept: application/json
 Authorization: Bearer {{token}}
 
 ###
