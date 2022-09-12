@@ -1,9 +1,9 @@
 services:
-  pudding-api:
-    build: .
+  shell:
+    entrypoint:
+      - /bin/sh
     image: ghcr.io/informatica-na-presales-ops/pudding-api
     init: true
-    environment:
-      DB:
-      PUDDING_DOMAIN:
-      PUDDING_TOKEN:
+    volumes:
+      - ./:/home/python/pudding-api
+    working_dir: /home/python/pudding-api
