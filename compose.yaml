@@ -2,8 +2,8 @@ services:
   shell:
     entrypoint:
       - /bin/sh
-    image: ghcr.io/informatica-na-presales-ops/pudding-api
+    image: ghcr.io/informatica-na-presales-ops/success-api
     init: true
     volumes:
-      - ./:/home/python/pudding-api
-    working_dir: /home/python/pudding-api
+      - ./:/home/python/success-api
+    working_dir: /home/python/success-api

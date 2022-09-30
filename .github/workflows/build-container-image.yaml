@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 env:
-  image_name: ghcr.io/informatica-na-presales-ops/pudding-api
+  image_name: ghcr.io/informatica-na-presales-ops/success-api
 
 jobs:
 

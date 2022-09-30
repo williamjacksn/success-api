@@ -7,13 +7,13 @@ import requests.auth
 import signal
 import sys
 
-log = logging.getLogger('pudding_api.get_data')
+log = logging.getLogger('success_api.get_data')
 
 
 class Database(fort.PostgresDatabase):
     def add_competitor(self, params: dict):
         sql = '''
-            insert into pudding_competitors (
+            insert into success_competitors (
                 id, name, created_at, updated_at
             ) values (
                 %(id)s, %(name)s, %(created_at)s, %(updated_at)s
@@ -23,7 +23,7 @@ class Database(fort.PostgresDatabase):
 
     def add_contact(self, params: dict):
         sql = '''
-            insert into pudding_contacts (
+            insert into success_contacts (
                 id, name, email, initial, parent_type, parent_id, created_by_type,
                 created_by_id, created_at, updated_by_type, updated_by_id, updated_at
             ) values (
@@ -35,7 +35,7 @@ class Database(fort.PostgresDatabase):
 
     def add_customer(self, params: dict):
         sql = '''
-            insert into pudding_customers (
+            insert into success_customers (
                 id, name, domain, created_by_type, created_by_id, created_at,
                 updated_by_type, updated_by_id, updated_at
             ) values (
@@ -47,7 +47,7 @@ class Database(fort.PostgresDatabase):
 
     def add_milestone(self, params: dict):
         sql = '''
-            insert into pudding_milestones (
+            insert into success_milestones (
                 id, code, title, start_date, due_date, visibility, milestone_order, project_id,
                 created_by_type, created_by_id, created_at, updated_by_type, updated_by_id,
                 updated_at, assignees
@@ -61,7 +61,7 @@ class Database(fort.PostgresDatabase):
 
     def add_partner(self, params: dict):
         sql = '''
-            insert into pudding_partners (
+            insert into success_partners (
                 id, name, domain, created_by_type, created_by_id, created_at,
                 updated_by_type, updated_by_id, updated_at
             ) values (
@@ -111,7 +111,7 @@ class Database(fort.PostgresDatabase):
 
     def add_status(self, params: dict):
         sql = '''
-            insert into pudding_status (
+            insert into success_status (
                 id, type, value, status, is_active, status_order, is_starred, created_by_type,
                 created_by_id, created_at, updated_by_type, updated_by_id, updated_at
             ) values (
@@ -123,7 +123,7 @@ class Database(fort.PostgresDatabase):
 
     def add_success_criteria(self, params: dict):
         sql = '''
-            insert into pudding_success_criteria (
+            insert into success_success_criteria (
                 id, code, title, description, status_id, success_criteria_order, usecase_id,
                 created_by_type, created_by_id, created_at, updated_by_type, updated_by_id,
                 updated_at, assignees
@@ -147,7 +147,7 @@ class Database(fort.PostgresDatabase):
 
     def add_task(self, params: dict):
         sql = '''
-            insert into pudding_tasks (
+            insert into success_tasks (
                 id, code, title, description, priority, due_date, visibility, task_order,
                 milestone_id, project_id, completed_by_type, completed_by_id, completed_at,
                 created_by_type, created_by_id, created_at, updated_by_type, updated_by_id,
@@ -173,7 +173,7 @@ class Database(fort.PostgresDatabase):
 
     def add_testcase(self, params: dict):
         sql = '''
-            insert into pudding_testcases (
+            insert into success_testcases (
                 id, code, title, description, status_id, testcase_order, usecase_id,
                 created_by_type, created_by_id, created_at, updated_by_type, updated_by_id,
                 updated_at, assignees
@@ -187,7 +187,7 @@ class Database(fort.PostgresDatabase):
 
     def add_usecase(self, params: dict):
         sql = '''
-            insert into pudding_usecases (
+            insert into success_usecases (
                 id, code, title, description, visibility, status, usecase_order, project_id,
                 created_by_type, created_by_id, created_at, updated_by_type, updated_by_id,
                 updated_at, assignees
@@ -211,7 +211,7 @@ class Database(fort.PostgresDatabase):
 
     def add_workspace(self, params: dict):
         sql = '''
-            insert into pudding_workspaces (
+            insert into success_workspaces (
                 id, title, is_default, is_global, is_active, workspace_order, created_by_type,
                 created_by_id, created_at, updated_by_type, updated_by_id, updated_at
             ) values (
@@ -223,7 +223,7 @@ class Database(fort.PostgresDatabase):
 
 
 def get_data(s: requests.Session, data_type: str, params: dict = None):
-    domain = os.getenv('PUDDING_DOMAIN')
+    domain = os.getenv('SUCCESS_DOMAIN')
     url = f'https://pra01-api.success.app/v1/{domain}/public/{data_type}'
     while True:
         response = s.get(url, params=params)
@@ -320,10 +320,10 @@ def get_workspaces(s: requests.Session):
 
 
 def main_job():
-    log.info('Getting all data from Pudding')
+    log.info('Getting all data from Success')
     db = Database(os.getenv('DB'))
     s = requests.Session()
-    token = os.getenv('PUDDING_TOKEN')
+    token = os.getenv('SUCCESS_TOKEN')
     s.headers.update({
         'Accept': 'application/json',
         'Authorization': f'Bearer {token}'
@@ -377,14 +377,14 @@ def main_job():
                     c.update({'assignees': ' '.join([a.get('id') for a in c.get('assignees')])})
                     db.add_success_criteria(c)
                     db.add_status(c.get('status'))
-    log.info('Done getting all data from Pudding')
+    log.info('Done getting all data from Success')
 
 
 def main():
     log_format = os.getenv('LOG_FORMAT', '%(levelname)s [%(name)s] %(message)s')
     logging.basicConfig(format=log_format, level='DEBUG', stream=sys.stdout)
     version = os.getenv('APP_VERSION', 'unknown')
-    log.debug(f'pudding_api.get_data {version}')
+    log.debug(f'success_api.get_data {version}')
     log_level = os.getenv('LOG_LEVEL', 'INFO')
     if not log_level == 'DEBUG':
         log.debug(f'Setting log level to {log_level}')
