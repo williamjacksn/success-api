@@ -70,7 +70,7 @@ Authorization: Bearer {{token}}
 
 ###
 
-GET https://pra01-api.success.app/v1/{{domain}}/public/projects?filter[workspace_id]={{workspace-id}}&include=territories
+GET https://pra01-api.success.app/v1/{{domain}}/public/projects?filter[workspace_id]={{workspace-id}}&include=territories&sort=title
 Authorization: Bearer {{token}}
 Accept: application/json
 # Allowed includes are:
