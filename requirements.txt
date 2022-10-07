@@ -16,7 +16,7 @@ fort==1.1.2
     # via -r requirements.in
 idna==3.4
     # via requests
-psycopg2==2.9.3
+psycopg2==2.9.4
     # via -r requirements.in
 pytz==2022.2.1
     # via apscheduler
